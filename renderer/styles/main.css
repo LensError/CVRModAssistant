@@ -4,43 +4,43 @@
 
 /* ── CSS Variables ─────────────────────────────────────────────────────────── */
 :root {
-    /* Backgrounds */
-    --bg-base:  #0a0a0e;
-    --bg-2:     #0f0f14;
-    --bg-3:     #13131a;
-    --bg-4:     #18181f;
-    --bg-5:     #1e1e28;
+    /* Backgrounds (Cod Gray + CVR Dark) */
+    --bg-base:  #1A1A1A;
+    --bg-2:     #151515;
+    --bg-3:     #222222;
+    --bg-4:     #2A2A2A;
+    --bg-5:     #333333;
 
     /* Borders */
-    --border:   #22222e;
-    --border-2: #2c2c3c;
-    --border-3: #3a3a4e;
+    --border:   #2E2E2E;
+    --border-2: #3A3A3A;
+    --border-3: #4D4D4D;
 
-    /* Text */
-    --text:   #d0d0e0;
-    --text-2: #888899;
-    --text-3: #484858;
+    /* Text (White + neutral grays) */
+    --text:   #FFFFFF;
+    --text-2: #B3B3B3;
+    --text-3: #737373;
 
-    /* Accent – Volcanic Orange */
+    /* Accent - CVR Orange */
     --accent:      #E43600;
     --accent-dim:  #4a1200;
-    --accent-glow: rgba(228, 54, 0, 0.12);
+    --accent-glow: rgba(228, 54, 0, 0.14);
 
-    /* Status */
-    --online:      #00c896;
-    --online-dim:  #003d2e;
-    --offline:     #383848;
+    /* Status (Apple - used sparingly) */
+    --online:      #37BD3C;
+    --online-dim:  rgba(55, 189, 60, 0.12);
+    --offline:     #4D4D4D;
 
-    /* Alerts */
-    --amber:   #d4880a;
-    --red:     #ff3d5a;
-    --purple:  #9d7aff;
-    --teal:    #00b4d8;
+    /* Alerts (Whisky Sour - used sparingly; errors/danger use CVR Orange) */
+    --amber:   #f0A530;
+    --red:     #E43600;
+    --purple:  #B3B3B3;
+    --teal:    #FFFFFF;
 
     /* Flag colors */
-    --flag-gold:   #d6b600;
-    --flag-crim:   #98002e;
-    --flag-orange: #e06c00;
+    --flag-gold:   #f0A530;
+    --flag-crim:   #E43600;
+    --flag-orange: #E43600;
 
     /* Misc */
     --radius:    2px;

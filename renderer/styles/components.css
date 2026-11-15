@@ -66,15 +66,15 @@ button {
     gap: 6px;
     padding: 0 12px;
     height: 28px;
-    background: rgba(255, 61, 90, 0.1);
-    border: 1px solid rgba(255, 61, 90, 0.3);
+    background: rgba(228, 54, 0, 0.1);
+    border: 1px solid rgba(228, 54, 0, 0.35);
     border-radius: var(--radius);
     color: var(--red);
     font-size: 12px;
 }
 
 .btn-danger:hover:not(:disabled) {
-    background: rgba(255, 61, 90, 0.18);
+    background: rgba(228, 54, 0, 0.2);
     border-color: var(--red);
 }
 
@@ -200,7 +200,7 @@ button {
 
 /* Hover (unchecked) - subtle glow */
 .mod-card-check-wrap:not(.is-disabled):hover {
-    background: linear-gradient(180deg, var(--bg-4), #1c1c26);
+    background: linear-gradient(180deg, var(--bg-4), var(--bg-3));
 }
 
 .mod-card-check-wrap:not(.is-disabled):hover .mod-card-check-tick {
@@ -440,8 +440,8 @@ button {
 }
 
 .intro-btn-disagree:hover {
-    background: rgba(255, 61, 90, 0.08);
-    border-color: rgba(255, 61, 90, 0.3);
+    background: rgba(228, 54, 0, 0.08);
+    border-color: rgba(228, 54, 0, 0.35);
     color: var(--red);
 }
 
@@ -581,7 +581,7 @@ button {
 
 /* Left accent line when flyout is open for this mod */
 .mod-card.flyout-open {
-    background: linear-gradient(90deg, #1c1c28, var(--bg-5));
+    background: linear-gradient(90deg, var(--bg-4), var(--bg-5));
     border-left: 2px solid var(--accent);
     padding-left: 12px;
     /* compensate for border-left width to prevent shift */
@@ -669,19 +669,19 @@ button {
 
 .badge-installed {
     background: var(--online-dim);
-    border: 1px solid rgba(0, 200, 150, 0.25);
+    border: 1px solid rgba(55, 189, 60, 0.3);
     color: var(--online);
 }
 
 .badge-update {
-    background: rgba(212, 136, 10, 0.15);
-    border: 1px solid rgba(212, 136, 10, 0.3);
+    background: rgba(240, 165, 48, 0.14);
+    border: 1px solid rgba(240, 165, 48, 0.32);
     color: var(--amber);
 }
 
 .badge-broken {
-    background: rgba(255, 61, 90, 0.1);
-    border: 1px solid rgba(255, 61, 90, 0.25);
+    background: rgba(228, 54, 0, 0.12);
+    border: 1px solid rgba(228, 54, 0, 0.3);
     color: var(--red);
 }
 
@@ -692,9 +692,9 @@ button {
 }
 
 .badge-plugin {
-    background: rgba(157, 122, 255, 0.12);
-    border: 1px solid rgba(157, 122, 255, 0.25);
-    color: var(--purple);
+    background: var(--bg-4);
+    border: 1px solid var(--border-2);
+    color: var(--text-2);
 }
 
 .badge-unmanaged {
@@ -722,15 +722,15 @@ button {
     width: 24px;
     height: 24px;
     border-radius: var(--radius);
-    background: rgba(255, 61, 90, 0.08);
-    border: 1px solid rgba(255, 61, 90, 0.2);
-    color: rgba(255, 61, 90, 0.6);
+    background: rgba(228, 54, 0, 0.08);
+    border: 1px solid rgba(228, 54, 0, 0.25);
+    color: rgba(228, 54, 0, 0.7);
     transition: all var(--transition);
     cursor: pointer;
 }
 
 .mod-uninstall-btn:hover {
-    background: rgba(255, 61, 90, 0.18);
+    background: rgba(228, 54, 0, 0.18);
     border-color: var(--red);
     color: var(--red);
 }
@@ -1090,20 +1090,20 @@ button {
 }
 
 .settings-card.danger {
-    border-color: rgba(255, 61, 90, 0.2);
+    border-color: rgba(228, 54, 0, 0.25);
 }
 
 .settings-card.danger:hover {
-    border-color: rgba(255, 61, 90, 0.4);
+    border-color: rgba(228, 54, 0, 0.45);
 }
 
 .settings-card.danger .card-icon {
     color: var(--red);
-    background: rgba(255, 61, 90, 0.05);
+    background: rgba(228, 54, 0, 0.08);
 }
 
 .settings-card.danger .card-footer {
-    background: rgba(255, 61, 90, 0.03);
+    background: rgba(228, 54, 0, 0.04);
 }
 
 .settings-toggle-row {
@@ -1208,7 +1208,7 @@ button {
 }
 
 .credit-name:hover {
-    color: #639bff;
+    color: var(--text);
 }
 
 .credit-role {
@@ -1238,8 +1238,8 @@ button {
     align-items: center;
     gap: 10px;
     padding: 10px 14px;
-    background: rgba(212, 136, 10, 0.08);
-    border-bottom: 1px solid rgba(212, 136, 10, 0.25);
+    background: rgba(240, 165, 48, 0.08);
+    border-bottom: 1px solid rgba(240, 165, 48, 0.25);
     color: var(--amber);
     font-size: 12px;
 }
@@ -1339,13 +1339,13 @@ button {
 }
 
 .preset-action-danger {
-    color: rgba(255, 61, 90, 0.5);
+    color: rgba(228, 54, 0, 0.65);
 }
 
 .preset-action-danger:hover:not(:disabled) {
     color: var(--red) !important;
-    background: rgba(255, 61, 90, 0.08) !important;
-    border-color: rgba(255, 61, 90, 0.25) !important;
+    background: rgba(228, 54, 0, 0.1) !important;
+    border-color: rgba(228, 54, 0, 0.3) !important;
 }
 
 /* ── Pulse animation for Sync button ────────────────────────────────────────── */
@@ -1394,8 +1394,8 @@ button {
 
 /* ── Will-Remove card state ──────────────────────────────────────────────────── */
 .mod-card.will-remove {
-    background: rgba(255, 61, 90, 0.04);
-    border-left: 2px solid rgba(255, 61, 90, 0.35);
+    background: rgba(228, 54, 0, 0.05);
+    border-left: 2px solid rgba(228, 54, 0, 0.45);
 }
 
 .mod-card.will-remove .mod-card-name {
@@ -1403,8 +1403,8 @@ button {
 }
 
 .badge-will-remove {
-    background: rgba(255, 61, 90, 0.1);
-    border: 1px solid rgba(255, 61, 90, 0.3);
+    background: rgba(228, 54, 0, 0.12);
+    border: 1px solid rgba(228, 54, 0, 0.35);
     color: var(--red);
     height: 18px;
     padding: 0 6px;

@@ -63,8 +63,8 @@
     color: var(--text);
 }
 .titlebar-btn-close:hover {
-    background: rgba(255, 61, 90, 0.2);
-    color: var(--red);
+    background: rgba(228, 54, 0, 0.22);
+    color: var(--accent);
 }
 
 /* ── App Shell ─────────────────────────────────────────────────────────────── */

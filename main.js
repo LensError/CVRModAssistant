@@ -436,7 +436,7 @@ function createWindow() {
         minWidth: 900,
         minHeight: 600,
         frame: false,
-        backgroundColor: '#0a0a0e',
+        backgroundColor: '#1A1A1A',
         icon: path.join(__dirname, 'renderer', 'assets', 'icons', 'icon.png'),
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
