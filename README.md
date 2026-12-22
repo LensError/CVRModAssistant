@@ -41,7 +41,7 @@ Download the latest version from [Releases](https://github.com/LensError/CVRModA
 ChilloutVR runs through Proton on Linux. MelonLoader needs a DLL override to load properly. In Steam, right-click **ChilloutVR → Properties → General → Launch Options** and paste:
 
 ```
-WINEDLLOVERRIDES="version=n,b" %command%
+WINEDLLOVERRIDES="winhttp=n,b" %command%
 ```
 
 CVR Mod Assistant will show a one-time setup guide for this on first launch.

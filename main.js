@@ -195,7 +195,7 @@ function scanInstalledMods(installDir) {
 // ─── MelonLoader ─────────────────────────────────────────────────────────────
 function isMelonLoaderInstalled(installDir) {
     return (
-        fs.existsSync(path.join(installDir, 'version.dll')) &&
+        fs.existsSync(path.join(installDir, 'winhttp.dll')) &&
         fs.existsSync(path.join(installDir, 'MelonLoader'))
     );
 }
@@ -204,6 +204,7 @@ function removeMelonLoader(installDir) {
     const filesToRemove = [
         path.join(installDir, 'version.dll'),
         path.join(installDir, 'dobby.dll'),
+        path.join(installDir, 'winhttp.dll'),
     ];
     const dirsToRemove = [
         path.join(installDir, 'MelonLoader'),
@@ -576,7 +577,7 @@ ipcMain.handle('melon-loader-status', async (_e, installDir) => {
     let version = null;
     if (installed && process.platform !== 'linux') {
         try {
-            const vDll = path.join(installDir, 'version.dll');
+            const vDll = path.join(installDir, 'winhttp.dll');
             const escapedPath = vDll.replace(/'/g, "''"); // escape single quotes for PowerShell
             const { stdout } = await execFileAsync('powershell', [
                 '-NoProfile', '-NonInteractive', '-Command',
