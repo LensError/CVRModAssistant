@@ -66,7 +66,7 @@ window.OptionsPage = (() => {
                                 <strong>Proton (Linux)</strong><br>
                                 On Steam, add to launch options:<br>
                                 <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
-                                    <code>WINEDLLOVERRIDES="version=n,b" %command%</code>
+                                    <code>WINEDLLOVERRIDES="winhttp=n,b" %command%</code>
                                     <button class="btn-ghost" id="copy-proton-cmd" style="padding:2px 8px;font-size:0.75rem;">Copy</button>
                                 </div>
                             </div>` : ''}
@@ -229,7 +229,7 @@ window.OptionsPage = (() => {
         const copyProtonBtn = document.getElementById('copy-proton-cmd');
         if (copyProtonBtn) {
             copyProtonBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText('WINEDLLOVERRIDES="version=n,b" %command%');
+                navigator.clipboard.writeText('WINEDLLOVERRIDES="winhttp=n,b" %command%');
                 copyProtonBtn.textContent = 'Copied!';
                 setTimeout(() => { copyProtonBtn.textContent = 'Copy'; }, 2000);
             });
@@ -274,7 +274,7 @@ window.OptionsPage = (() => {
         if (removeMlBtn) {
             removeMlBtn.addEventListener('click', async () => {
                 if (!await requireGameClosed('uninstalling MelonLoader')) return;
-                if (!await window.App.confirm({ title: 'Uninstall MelonLoader', body: 'This will delete version.dll, dobby.dll and the MelonLoader folder. This cannot be undone.', confirmLabel: 'Uninstall', danger: true })) return;
+                if (!await window.App.confirm({ title: 'Uninstall MelonLoader', body: 'This will delete version.dll, dobby.dll, winhttp.dll and the MelonLoader folder. This cannot be undone.', confirmLabel: 'Uninstall', danger: true })) return;
                 removeMlBtn.disabled = true;
                 const result = await window.cvrma.removeMelonLoader(installDir);
                 if (result.success) {
