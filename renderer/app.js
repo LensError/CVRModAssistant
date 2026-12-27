@@ -84,7 +84,7 @@ window.App = (() => {
                     <div class="intro-terms-box" style="padding: 16px 18px;">
                         <p style="margin:0 0 12px;">
                             MelonLoader requires a DLL override to work under Proton.<br>
-                            You need to add the following to ChilloutVR's <strong style="color:var(--text)">Steam launch options</strong>.
+                            You need to add the following to ChilloutVR's <strong style="color:var(--text)">Steam launch options</strong> (MelonLoader 0.7.4+ replaced <code>version=n,b</code> with <code>winhttp=n,b</code>; if upgrading, also click <strong style="color:var(--text)">Options → MelonLoader → Install / Update</strong>).
                         </p>
                         <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
                             <code style="flex:1;">${escHtml(CMD)}</code>

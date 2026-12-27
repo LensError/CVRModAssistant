@@ -193,11 +193,17 @@ function scanInstalledMods(installDir) {
 }
 
 // ─── MelonLoader ─────────────────────────────────────────────────────────────
+function getMelonLoaderProxyDll(installDir) {
+    if (!installDir || !fs.existsSync(path.join(installDir, 'MelonLoader'))) return null;
+    for (const name of ['winhttp.dll', 'version.dll']) {
+        const dllPath = path.join(installDir, name);
+        if (fs.existsSync(dllPath)) return dllPath;
+    }
+    return null;
+}
+
 function isMelonLoaderInstalled(installDir) {
-    return (
-        fs.existsSync(path.join(installDir, 'winhttp.dll')) &&
-        fs.existsSync(path.join(installDir, 'MelonLoader'))
-    );
+    return getMelonLoaderProxyDll(installDir) !== null;
 }
 
 function removeMelonLoader(installDir) {
@@ -573,12 +579,13 @@ ipcMain.handle('scan-installed-mods', (_e, installDir) => {
 });
 
 ipcMain.handle('melon-loader-status', async (_e, installDir) => {
-    const installed = isMelonLoaderInstalled(installDir);
+    const proxyDll = getMelonLoaderProxyDll(installDir);
+    const installed = proxyDll !== null;
+    const legacyProxy = installed && path.basename(proxyDll) === 'version.dll';
     let version = null;
     if (installed && process.platform !== 'linux') {
         try {
-            const vDll = path.join(installDir, 'winhttp.dll');
-            const escapedPath = vDll.replace(/'/g, "''"); // escape single quotes for PowerShell
+            const escapedPath = proxyDll.replace(/'/g, "''"); // escape single quotes for PowerShell
             const { stdout } = await execFileAsync('powershell', [
                 '-NoProfile', '-NonInteractive', '-Command',
                 `(Get-Item '${escapedPath}').VersionInfo.ProductVersion`
@@ -587,7 +594,7 @@ ipcMain.handle('melon-loader-status', async (_e, installDir) => {
             version = raw ? raw.split('+')[0] : null;
         } catch { /* leave version null */ }
     }
-    return { installed, version };
+    return { installed, version, legacyProxy };
 });
 
 ipcMain.handle('install-melon-loader', async (_e, installDir) => {

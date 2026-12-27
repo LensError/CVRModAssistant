@@ -212,10 +212,17 @@ window.OptionsPage = (() => {
                 if (dot && text) {
                     if (r.installed) {
                         dot.classList.add('installed');
-                        text.textContent = r.version
-                            ? `Installed and detected — v${r.version}`
-                            : 'Installed and detected';
-                        text.style.color = 'var(--online)';
+                        if (r.legacyProxy) {
+                            text.textContent = r.version
+                                ? `Installed (legacy v${r.version}) - click Install / Update for 0.7.4+`
+                                : 'Installed (legacy version.dll) - click Install / Update for 0.7.4+';
+                            text.style.color = 'var(--amber, #f59e0b)';
+                        } else {
+                            text.textContent = r.version
+                                ? `Installed and detected - v${r.version}`
+                                : 'Installed and detected';
+                            text.style.color = 'var(--online)';
+                        }
                     } else {
                         text.textContent = 'Not installed';
                         text.style.color = 'var(--text-3)';

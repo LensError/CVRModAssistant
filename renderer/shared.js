@@ -1,6 +1,6 @@
 window.SharedData = {
     TERMS_VERSION: 2,
-    PROTON_GUIDE_VERSION: 1,
+    PROTON_GUIDE_VERSION: 2,
     escHtml(s) {
         if (!s) return '';
         return String(s)
