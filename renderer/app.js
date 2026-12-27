@@ -65,7 +65,7 @@ window.App = (() => {
     function showProtonGuide() {
         hideShell();
         const container = document.getElementById('page-content');
-        const CMD = 'WINEDLLOVERRIDES="version=n,b" %command%';
+        const CMD = 'WINEDLLOVERRIDES="winhttp=n,b" %command%';
         container.innerHTML = `
             <div id="intro-screen">
                 <div class="intro-card fade-in">
